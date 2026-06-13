@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --yellow: #f4b400;
+    --navy: #14213d;
+    --dark: #111827;
+    --muted: #5b6472;
+    --panel: #ffffff;
+    --bg: #f4f7fb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        linear-gradient(180deg, #f7f9fc 0%, var(--bg) 100%);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+/* ambot fix this lol*/
+.logo {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #223043;
+    font-weight: 500;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 120px 8% 60px;
+    background:
+        linear-gradient(rgba(11, 18, 32, 0.65), rgba(11, 18, 32, 0.65)),
+        url('images/cover.svg') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.85rem;
+    color: var(--yellow);
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 14px;
+}
+
+.hero span {
+    color: var(--yellow);
+}
+
+.lead,
+.subcopy,
+.note {
+    color: #e5e7eb;
+}
+
+.lead {
+    max-width: 680px;
+    margin: 0 auto 24px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: #111;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(244, 180, 0, 0.25);
+}
+
+.section {
+    padding: 90px 8%;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.text-block h2,
+.section-heading h2,
+.reflection h2 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: var(--navy);
+}
+
+.text-block p,
+.reflection p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.image-card,
+.card,
+.reflection {
+    background: var(--panel);
+    border-radius: 24px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.image-card img {
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 12px 16px 4px;
+    color: var(--navy);
+}
+
+.card p {
+    padding: 0 16px 16px;
+    color: var(--muted);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.gallery-grid img {
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.1);
+}
+
+.reflection {
+    padding: 26px;
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+footer {
+    padding: 28px 8% 40px;
+    text-align: center;
+    color: #dbe4f0;
+    background: #111827;
+}
+
+@media (max-width: 920px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 14px 5%;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    .section {
+        padding: 72px 5%;
+    }
+
+    .hero {
+        padding: 110px 5% 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.7rem;
+    }
+}
